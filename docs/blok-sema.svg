@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="740" viewBox="0 0 1010 740" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <style>
+      .kutu { fill:#F4F5F7; stroke:#333; stroke-width:1.5; }
+      .proje { fill:#DCEBFA; stroke:#1F4E79; stroke-width:1.5; }
+      .kesik { fill:#FFFFFF; stroke:#333; stroke-width:1.5; stroke-dasharray:6 4; }
+      .ad { font-size:14px; font-weight:bold; fill:#111; }
+      .kut { font-size:12px; font-family:'DejaVu Sans Mono', monospace; fill:#333; }
+      .etk { font-size:12px; fill:#444; }
+      .ok { stroke:#333; stroke-width:1.5; fill:none; marker-end:url(#ok); }
+      .okk { stroke:#333; stroke-width:1.5; fill:none; stroke-dasharray:6 4; marker-end:url(#ok); }
+      .cizgi { stroke:#333; stroke-width:1.5; fill:none; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1010" height="740" fill="#FFFFFF"/>
+
+  <!-- Verici -->
+  <rect class="kesik" x="40" y="15" width="300" height="55" rx="6"/>
+  <text class="ad" x="190" y="38" text-anchor="middle">Verici etiket / etiket simülatörü</text>
+  <text class="etk" x="190" y="58" text-anchor="middle">(ayrı proje / test aracı)</text>
+  <line class="ok" x1="155" y1="70" x2="155" y2="238"/>
+  <text class="etk" x="165" y="95">BLE reklam paketi (2,4 GHz)</text>
+
+  <!-- ESP32 kutusu -->
+  <rect x="30" y="110" width="940" height="480" rx="10" fill="none" stroke="#1F4E79" stroke-width="2.5"/>
+  <text x="955" y="135" text-anchor="end" font-size="16" font-weight="bold" fill="#1F4E79">ESP32 ağ geçidi</text>
+
+  <!-- 9 Saat ayarı -->
+  <rect class="kesik" x="290" y="150" width="190" height="55" rx="6"/>
+  <text class="ad" x="385" y="172" text-anchor="middle">9. Saat ayarı</text>
+  <text class="kut" x="385" y="192" text-anchor="middle">WiFi.h · configTime()</text>
+  <line class="okk" x1="385" y1="205" x2="385" y2="238"/>
+
+  <!-- Satır 1 -->
+  <rect class="kutu" x="60" y="240" width="190" height="70" rx="6"/>
+  <text class="ad" x="155" y="268" text-anchor="middle">1. BLE tarayıcı</text>
+  <text class="kut" x="155" y="290" text-anchor="middle">BLEDevice · BLEScan</text>
+
+  <rect class="kutu" x="290" y="240" width="190" height="70" rx="6"/>
+  <text class="ad" x="385" y="268" text-anchor="middle">2. Zaman damgası</text>
+  <text class="kut" x="385" y="290" text-anchor="middle">esp_timer_get_time()</text>
+
+  <rect class="kutu" x="520" y="240" width="190" height="70" rx="6"/>
+  <text class="ad" x="615" y="268" text-anchor="middle">3. Kuyruk</text>
+  <text class="kut" x="615" y="290" text-anchor="middle">FreeRTOS xQueue</text>
+
+  <rect class="proje" x="750" y="240" width="190" height="70" rx="6"/>
+  <text class="ad" x="845" y="268" text-anchor="middle">4. Paket çözücü</text>
+  <text class="kut" x="845" y="290" text-anchor="middle">contract.h</text>
+
+  <line class="ok" x1="250" y1="275" x2="288" y2="275"/>
+  <line class="ok" x1="480" y1="275" x2="518" y2="275"/>
+  <line class="ok" x1="710" y1="275" x2="748" y2="275"/>
+
+  <!-- Dağıtım -->
+  <line class="ok" x1="845" y1="310" x2="845" y2="378"/>
+  <line class="cizgi" x1="845" y1="345" x2="385" y2="345"/>
+  <circle cx="845" cy="345" r="3.5" fill="#333"/>
+  <line class="ok" x1="385" y1="345" x2="385" y2="378"/>
+  <line class="ok" x1="615" y1="345" x2="615" y2="378"/>
+  <text class="etk" x="500" y="338">çözülmüş paket</text>
+
+  <!-- Satır 2 -->
+  <rect class="proje" x="290" y="380" width="190" height="70" rx="6"/>
+  <text class="ad" x="385" y="408" text-anchor="middle">6. Alarm dedektörü</text>
+  <text class="kut" x="385" y="430" text-anchor="middle">alarm.h</text>
+
+  <rect class="proje" x="520" y="380" width="190" height="70" rx="6"/>
+  <text class="ad" x="615" y="408" text-anchor="middle">5. Kayıp sayacı</text>
+  <text class="kut" x="615" y="430" text-anchor="middle">contract.h · seq_delta</text>
+
+  <rect class="kutu" x="750" y="380" width="190" height="70" rx="6"/>
+  <text class="ad" x="845" y="408" text-anchor="middle">7. Kayıt</text>
+  <text class="kut" x="845" y="430" text-anchor="middle">Serial (CSV satırı)</text>
+
+  <line class="ok" x1="710" y1="415" x2="748" y2="415"/>
+
+  <!-- 6 -> 7 ve 6 -> 8 -->
+  <polyline class="ok" points="450,450 450,478 800,478 800,452"/>
+  <text class="etk" x="560" y="472">ALARM satırı</text>
+  <line class="ok" x1="340" y1="450" x2="340" y2="498"/>
+
+  <!-- Satır 3 -->
+  <rect class="kutu" x="290" y="500" width="190" height="60" rx="6"/>
+  <text class="ad" x="385" y="524" text-anchor="middle">8. Alarm LED'i</text>
+  <text class="kut" x="385" y="545" text-anchor="middle">digitalWrite · GPIO ___</text>
+
+  <rect class="kesik" x="750" y="500" width="190" height="60" rx="6"/>
+  <text class="ad" x="845" y="524" text-anchor="middle">10. SYNC girişi</text>
+  <text class="kut" x="845" y="545" text-anchor="middle">attachInterrupt · GPIO4</text>
+  <line class="okk" x1="900" y1="500" x2="900" y2="452"/>
+
+  <!-- USB çıkışı -->
+  <polyline class="cizgi" points="940,400 990,400 990,670"/>
+  <line class="ok" x1="990" y1="670" x2="962" y2="670"/>
+  <text class="etk" x="982" y="607" text-anchor="end">USB</text>
+  <text class="etk" x="982" y="622" text-anchor="end">(seri port)</text>
+
+  <!-- Bilgisayar -->
+  <rect class="kutu" x="560" y="640" width="400" height="60" rx="6"/>
+  <text class="ad" x="760" y="664" text-anchor="middle">Bilgisayar</text>
+  <text class="kut" x="760" y="686" text-anchor="middle">serial_logger.py → CSV → analyze.py</text>
+
+  <!-- Açıklama -->
+  <rect class="kutu" x="40" y="615" width="22" height="14" rx="2"/>
+  <text class="etk" x="72" y="627">Hazır kütüphane / çekirdek API'si</text>
+  <rect class="proje" x="40" y="640" width="22" height="14" rx="2"/>
+  <text class="etk" x="72" y="652">Projede yazılan kod</text>
+  <rect class="kesik" x="40" y="665" width="22" height="14" rx="2"/>
+  <text class="etk" x="72" y="677">İsteğe bağlı / yalnız testte kullanılan</text>
+  <text class="etk" x="40" y="710">___ : kart gelince doğrulanacak donanım ayrıntısı</text>
+</svg>
